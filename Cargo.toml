@@ -1,0 +1,13 @@
+[package]
+name = "ple-jcode-harness"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "ple_jcode_harness"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ple-jcode-harness"
+path = "src/main.rs"
