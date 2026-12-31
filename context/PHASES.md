@@ -48,12 +48,14 @@ Before splitting branches, document the protocol request/response types, agent i
 
 **Owner:** Developer A. Can run in parallel with Phase 2 using the frozen protocol/agent contract.
 
-- [ ] **3.1** Start a Rust server on `0.0.0.0:$PORT` and accept a WebSocket connection.
-- [ ] **3.2** Parse the initial task frame, protocol version, instruction, work directory, limits, and MCP descriptors.
-- [ ] **3.3** Implement unique request IDs and a pending-request map for protocol results.
-- [ ] **3.4** Parse `exec`, `read_file`, `write_file`, and `http` result shapes, including errors and truncation fields.
-- [ ] **3.5** Handle timeouts, disconnects, task completion, and cancellation without leaving child processes running.
-- [ ] **3.6** Add redacted structured logs for task and protocol lifecycle events.
+- [x] **3.1** Start a Rust server on `0.0.0.0:$PORT` and accept a WebSocket connection.
+- [x] **3.2** Parse the initial task frame, protocol version, instruction, work directory, limits, and MCP descriptors.
+- [x] **3.3** Implement unique request IDs and a pending-request map for protocol results.
+- [x] **3.4** Parse `exec`, `read_file`, `write_file`, and `http` result shapes, including errors and truncation fields.
+- [x] **3.5** Handle timeouts, disconnects, task completion, and cancellation without leaving child processes running.
+- [x] **3.6** Add redacted structured logs for task and protocol lifecycle events.
+
+**Validation evidence:** `cargo test --target x86_64-pc-windows-gnu` passed 6 unit tests covering task/result parsing, out-of-order concurrent correlation, timeout cleanup, active and queued cancellation, and disconnect. `cargo build --target x86_64-pc-windows-gnu` passed. A local fake evaluator smoke flow passed the valid task/`exec`/`done` exchange and the unsupported-version `error` response. Rust formatting and `git diff --check` passed. This phase uses no model or JCode. Official PLE kit and Linux `amd64` packaging checks remain in their later phases.
 
 **Phase complete when:** The protocol server completes the PLE smoke flow without model or JCode dependencies.
 

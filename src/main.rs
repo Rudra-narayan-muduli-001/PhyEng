@@ -1,8 +1,12 @@
 use std::process::ExitCode;
 
-fn main() -> ExitCode {
-    eprintln!(
-        "PLE JCode harness scaffold: the PLE server is not implemented yet; see context/PHASES.md"
-    );
-    ExitCode::FAILURE
+#[tokio::main]
+async fn main() -> ExitCode {
+    match ple_jcode_harness::ple::server::serve().await {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("PLE server failed: {error}");
+            ExitCode::FAILURE
+        }
+    }
 }
